@@ -1,0 +1,32 @@
+Time of synthesis is: 2026:05:10:51:01
+=================================================
+--------------Synthesis report-------------------
+=================================================
+Synthesis strategy: Vivado Synthesis Defaults
+Synthesis run: synth_0
+Data from get_timing_paths command:
+#
+Worst timing path: {eth_inst0/inst/pcs_pma_block_i/gen_lvds_transceiver.gen_lvds_transceiver_logic[0].lvds_transceiver_inst/serdes_1_to_10_i/Mstr_Load_dly_reg[0]/C --> eth_inst0/inst/pcs_pma_block_i/gen_io_logic/BaseX_Byte_I_Rx_Nibble/Gen_5[1].Gen_5_1.Gen_5_1_1.Nibble_I_RxBitslice_0/LOAD}
+Worst slack: 1.431
+#
+Statistics:
+Elapsed time: 00:00:41
+---------------------------------------------------
+--------------Implementation report-------------------
+Implementation strategy: Performance_HighUtilSLRs
+Implementation run: impl_1_synth_0
+Data from get_timing_paths command:
+#
+Worst timing path: {eth_inst0/inst/pcs_pma_block_i/gen_lvds_transceiver.gen_lvds_transceiver_logic[0].lvds_transceiver_inst/serdes_1_to_10_i/Slve_CntValIn_Out_reg[4]/C --> eth_inst0/inst/pcs_pma_block_i/gen_io_logic/BaseX_Byte_I_Rx_Nibble/Gen_5[2].Gen_5_1.Gen_5_1_0.Nibble_I_RxBitslice_n/CNTVALUEIN[4]}
+Worst slack: 1.156
+#
+Statistics:
+Elapsed time: 00:05:48
+Worst Negative Slack (WNS): 1.156228
+Total Negative Slack (TNS): 0.000000
+Worst Hold Slack (WHS): 0.011344
+Total Hold Slack (THS): 0.000000
+Total Pulse Width Violation (TPWS): 0.000000
+Failed Nets: 0
+Total Power: 0.862264
+---------------------------------------------------

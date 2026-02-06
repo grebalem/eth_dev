@@ -1,0 +1,2234 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
+| Date         : Fri Feb  6 19:31:27 2026
+| Host         : user running 64-bit Ubuntu 20.04.4 LTS
+| Command      : report_timing_summary -file /home/user/work/vivado/eth_dev/Vivado_OutDir/impl_1_synth_0_timing_summary.rpt
+| Design       : kc705_top
+| Device       : 7k325t-ffg900
+| Speed File   : -2  PRODUCTION 1.12 2017-02-17
+| Design State : Physopt postRoute
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+Rule      Severity          Description                                      Violations  
+--------  ----------------  -----------------------------------------------  ----------  
+TIMING-6  Critical Warning  No common primary clock between related clocks   1           
+TIMING-7  Critical Warning  No common node between related clocks            1           
+HPDR-1    Warning           Port pin direction inconsistency                 1           
+LUTAR-1   Warning           LUT drives async reset alert                     6           
+PDRC-190  Warning           Suboptimally placed synchronized register chain  14          
+XDCB-5    Warning           Runtime inefficient way to find pin objects      2           
+
+Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (1)
+6. checking no_output_delay (1)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (1)
+------------------------------
+ There is 1 input port with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (1)
+-------------------------------
+ There is 1 port with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.463        0.000                      0                20332        0.053        0.000                      0                20304        1.100        0.000                       0                 11791  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock                                                                                                          Waveform(ns)         Period(ns)      Frequency(MHz)
+-----                                                                                                          ------------         ----------      --------------
+SYSCLK_P                                                                                                       {0.000 2.500}        5.000           200.000         
+  clk_out1_clk_wiz_0                                                                                           {0.000 10.000}       20.000          50.000          
+  clkfbout_clk_wiz_0                                                                                           {0.000 2.500}        5.000           200.000         
+dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK                     {0.000 16.500}       33.000          30.303          
+eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK  {0.000 8.000}        16.000          62.500          
+eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK  {0.000 8.000}        16.000          62.500          
+  clkfbout                                                                                                     {0.000 8.000}        16.000          62.500          
+  clkout0                                                                                                      {0.000 4.000}        8.000           125.000         
+  clkout1                                                                                                      {0.000 8.000}        16.000          62.500          
+eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK                  {0.000 8.000}        16.000          62.500          
+eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK                  {0.000 8.000}        16.000          62.500          
+sgmii_clk                                                                                                      {0.000 4.000}        8.000           125.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock                                                                                                              WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----                                                                                                              -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+SYSCLK_P                                                                                                                                                                                                                                                         1.100        0.000                       0                     1  
+  clk_out1_clk_wiz_0                                                                                                17.003        0.000                      0                 1141        0.053        0.000                      0                 1141        9.600        0.000                       0                   608  
+  clkfbout_clk_wiz_0                                                                                                                                                                                                                                             3.592        0.000                       0                     3  
+dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK                          29.437        0.000                      0                  928        0.060        0.000                      0                  928       15.732        0.000                       0                   483  
+eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK       13.844        0.000                      0                  607        0.063        0.000                      0                  607        7.232        0.000                       0                   220  
+eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK                                                                                                                                                    5.000        0.000                       0                     3  
+  clkfbout                                                                                                                                                                                                                                                      14.929        0.000                       0                     2  
+  clkout0                                                                                                            1.632        0.000                      0                17038        0.061        0.000                      0                17038        3.232        0.000                       0                 10267  
+  clkout1                                                                                                           13.524        0.000                      0                  230        0.146        0.000                      0                  230        7.600        0.000                       0                   179  
+sgmii_clk                                                                                                            7.029        0.000                      0                   14        0.172        0.000                      0                   14        2.286        0.000                       0                    25  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock                                                                                                     To Clock                                                                                                           WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------                                                                                                     --------                                                                                                           -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+clkout0                                                                                                        dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK                           7.348        0.000                      0                    8                                                                        
+clkout0                                                                                                        eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK        7.340        0.000                      0                    6                                                                        
+clk_out1_clk_wiz_0                                                                                             clkout0                                                                                                              0.463        0.000                      0                   29        0.156        0.000                      0                   29  
+dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK                     clkout0                                                                                                             32.363        0.000                      0                    8                                                                        
+eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK  clkout0                                                                                                             15.434        0.000                      0                    6                                                                        
+clkout1                                                                                                        clkout0                                                                                                              5.900        0.000                      0                   29        0.136        0.000                      0                   29  
+clkout0                                                                                                        clkout1                                                                                                              5.793        0.000                      0                   44        0.132        0.000                      0                   44  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group                                                                                  From Clock                                                                                  To Clock                                                                                        WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------                                                                                  ----------                                                                                  --------                                                                                        -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+**async_default**                                                                           clk_out1_clk_wiz_0                                                                          clk_out1_clk_wiz_0                                                                               17.776        0.000                      0                   36        0.426        0.000                      0                   36  
+**async_default**                                                                           clkout0                                                                                     clkout0                                                                                           5.961        0.000                      0                  109        0.285        0.000                      0                  109  
+**async_default**                                                                           dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK       30.385        0.000                      0                  100        0.247        0.000                      0                  100  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  SYSCLK_P
+  To Clock:  SYSCLK_P
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        1.100ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         SYSCLK_P
+Waveform(ns):       { 0.000 2.500 }
+Period(ns):         5.000
+Sources:            { SYSCLK_P }
+
+Check Type        Corner  Lib Pin            Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period        n/a     MMCME2_ADV/CLKIN1  n/a            1.071         5.000       3.929      MMCME2_ADV_X1Y1  clk_mgmt/inst/mmcm_adv_inst/CLKIN1
+Max Period        n/a     MMCME2_ADV/CLKIN1  n/a            100.000       5.000       95.000     MMCME2_ADV_X1Y1  clk_mgmt/inst/mmcm_adv_inst/CLKIN1
+Low Pulse Width   Slow    MMCME2_ADV/CLKIN1  n/a            1.400         2.500       1.100      MMCME2_ADV_X1Y1  clk_mgmt/inst/mmcm_adv_inst/CLKIN1
+High Pulse Width  Slow    MMCME2_ADV/CLKIN1  n/a            1.400         2.500       1.100      MMCME2_ADV_X1Y1  clk_mgmt/inst/mmcm_adv_inst/CLKIN1
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_out1_clk_wiz_0
+  To Clock:  clk_out1_clk_wiz_0
+
+Setup :            0  Failing Endpoints,  Worst Slack       17.003ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.053ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        9.600ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             17.003ns  (required time - arrival time)
+  Source:                 eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/counter_stg2_reg[9]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/counter_stg1_reg[1]/R
+                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_clk_wiz_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk_out1_clk_wiz_0 rise@20.000ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        2.595ns  (logic 0.388ns (14.953%)  route 2.207ns (85.047%))
+  Logic Levels:           3  (LUT3=1 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.658ns = ( 18.342 - 20.000 ) 
+    Source Clock Delay      (SCD):    -2.183ns
+    Clock Pessimism Removal (CPR):    -0.551ns
+  Clock Uncertainty:      0.074ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.129ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    AD12                                              0.000     0.000 r  SYSCLK_P (IN)
+                         net (fo=0)                   0.000     0.000    clk_mgmt/inst/clk_in1_p
+    AD12                 IBUFDS (Prop_ibufds_I_O)     0.906     0.906 r  clk_mgmt/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           1.081     1.987    clk_mgmt/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.786    -5.799 r  clk_mgmt/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           2.130    -3.669    clk_mgmt/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.093    -3.576 r  clk_mgmt/inst/clkout1_buf/O
+                         net (fo=606, routed)         1.393    -2.183    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/independent_clock_bufg
+    SLICE_X110Y261       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/counter_stg2_reg[9]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X110Y261       FDRE (Prop_fdre_C_Q)         0.259    -1.924 f  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/counter_stg2_reg[9]/Q
+                         net (fo=3, routed)           0.737    -1.187    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/counter_stg2_reg[9]
+    SLICE_X112Y261       LUT4 (Prop_lut4_I0_O)        0.043    -1.144 f  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/reset_i_8/O
+                         net (fo=1, routed)           0.360    -0.784    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/reset_i_8_n_0
+    SLICE_X112Y261       LUT6 (Prop_lut6_I5_O)        0.043    -0.741 f  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/reset_i_2/O
+                         net (fo=2, routed)           0.353    -0.388    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/reset_i_2_n_0
+    SLICE_X112Y262       LUT3 (Prop_lut3_I1_O)        0.043    -0.345 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/counter_stg1[5]_i_1/O
+                         net (fo=30, routed)          0.757     0.411    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/counter_stg1[5]_i_1_n_0
+    SLICE_X111Y263       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/counter_stg1_reg[1]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                     20.000    20.000 r  
+    AD12                                              0.000    20.000 r  SYSCLK_P (IN)
+                         net (fo=0)                   0.000    20.000    clk_mgmt/inst/clk_in1_p
+    AD12                 IBUFDS (Prop_ibufds_I_O)     0.803    20.803 r  clk_mgmt/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.986    21.789    clk_mgmt/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.759    15.030 r  clk_mgmt/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           2.005    17.035    clk_mgmt/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.083    17.118 r  clk_mgmt/inst/clkout1_buf/O
+                         net (fo=606, routed)         1.224    18.342    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/independent_clock_bufg
+    SLICE_X111Y263       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/counter_stg1_reg[1]/C
+                         clock pessimism             -0.551    17.792    
+                         clock uncertainty           -0.074    17.718    
+    SLICE_X111Y263       FDRE (Setup_fdre_C_R)       -0.304    17.414    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/reset_wtd_timer/counter_stg1_reg[1]
+  -------------------------------------------------------------------
+                         required time                         17.414    
+                         arrival time                          -0.411    
+  -------------------------------------------------------------------
+                         slack                                 17.003    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.053ns  (arrival time - required time)
+  Source:                 eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt_reg[8]/C
+                            (rising edge-triggered cell FDSE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_out1_clk_wiz_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_clk_wiz_0 rise@0.000ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        0.422ns  (logic 0.283ns (67.101%)  route 0.139ns (32.899%))
+  Logic Levels:           3  (CARRY4=2 LUT1=1)
+  Clock Path Skew:        0.298ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.449ns
+    Source Clock Delay      (SCD):    -0.525ns
+    Clock Pessimism Removal (CPR):    -0.223ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    AD12                                              0.000     0.000 r  SYSCLK_P (IN)
+                         net (fo=0)                   0.000     0.000    clk_mgmt/inst/clk_in1_p
+    AD12                 IBUFDS (Prop_ibufds_I_O)     0.388     0.388 r  clk_mgmt/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.503     0.891    clk_mgmt/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.040    -2.149 r  clk_mgmt/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.940    -1.209    clk_mgmt/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026    -1.183 r  clk_mgmt/inst/clkout1_buf/O
+                         net (fo=606, routed)         0.658    -0.525    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/independent_clock_bufg
+    SLICE_X143Y299       FDSE                                         r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X143Y299       FDSE (Prop_fdse_C_Q)         0.100    -0.425 f  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt_reg[8]/Q
+                         net (fo=2, routed)           0.138    -0.287    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt_reg[8]
+    SLICE_X143Y299       LUT1 (Prop_lut1_I0_O)        0.028    -0.259 r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt[8]_i_5/O
+                         net (fo=1, routed)           0.000    -0.259    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt[8]_i_5_n_0
+    SLICE_X143Y299       CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.114    -0.145 r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt_reg[8]_i_1/CO[3]
+                         net (fo=1, routed)           0.001    -0.144    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt_reg[8]_i_1_n_0
+    SLICE_X143Y300       CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.041    -0.103 r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt_reg[12]_i_1/O[0]
+                         net (fo=1, routed)           0.000    -0.103    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt_reg[12]_i_1_n_7
+    SLICE_X143Y300       FDRE                                         r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    AD12                                              0.000     0.000 r  SYSCLK_P (IN)
+                         net (fo=0)                   0.000     0.000    clk_mgmt/inst/clk_in1_p
+    AD12                 IBUFDS (Prop_ibufds_I_O)     0.470     0.470 r  clk_mgmt/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.553     1.023    clk_mgmt/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.493    -2.470 r  clk_mgmt/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.007    -1.463    clk_mgmt/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.030    -1.433 r  clk_mgmt/inst/clkout1_buf/O
+                         net (fo=606, routed)         0.984    -0.449    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/independent_clock_bufg
+    SLICE_X143Y300       FDRE                                         r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt_reg[12]/C
+                         clock pessimism              0.223    -0.227    
+    SLICE_X143Y300       FDRE (Hold_fdre_C_D)         0.071    -0.156    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_time_cnt_reg[12]
+  -------------------------------------------------------------------
+                         required time                          0.156    
+                         arrival time                          -0.103    
+  -------------------------------------------------------------------
+                         slack                                  0.053    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_out1_clk_wiz_0
+Waveform(ns):       { 0.000 10.000 }
+Period(ns):         20.000
+Sources:            { clk_mgmt/inst/mmcm_adv_inst/CLKOUT0 }
+
+Check Type        Corner  Lib Pin                       Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location            Pin
+Min Period        n/a     GTXE2_CHANNEL/CPLLLOCKDETCLK  n/a            1.538         20.000      18.462     GTXE2_CHANNEL_X0Y9  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/CPLLLOCKDETCLK
+Max Period        n/a     MMCME2_ADV/CLKOUT0            n/a            213.360       20.000      193.360    MMCME2_ADV_X1Y1     clk_mgmt/inst/mmcm_adv_inst/CLKOUT0
+Low Pulse Width   Slow    FDRE/C                        n/a            0.400         10.000      9.600      SLICE_X119Y267      phy_reset_reg/C
+High Pulse Width  Slow    FDRE/C                        n/a            0.350         10.000      9.650      SLICE_X119Y267      phy_reset_reg/C
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clkfbout_clk_wiz_0
+  To Clock:  clkfbout_clk_wiz_0
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        3.592ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clkfbout_clk_wiz_0
+Waveform(ns):       { 0.000 2.500 }
+Period(ns):         5.000
+Sources:            { clk_mgmt/inst/mmcm_adv_inst/CLKFBOUT }
+
+Check Type  Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period  n/a     BUFG/I              n/a            1.408         5.000       3.591      BUFGCTRL_X0Y4    clk_mgmt/inst/clkf_buf/I
+Max Period  n/a     MMCME2_ADV/CLKFBIN  n/a            100.000       5.000       95.000     MMCME2_ADV_X1Y1  clk_mgmt/inst/mmcm_adv_inst/CLKFBIN
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+  To Clock:  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+
+Setup :            0  Failing Endpoints,  Worst Slack       29.437ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.060ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack       15.732ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             29.437ns  (required time - arrival time)
+  Source:                 dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/state_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  {rise@0.000ns fall@16.500ns period=33.000ns})
+  Destination:            dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/portno_temp_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  {rise@0.000ns fall@16.500ns period=33.000ns})
+  Path Group:             dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            33.000ns  (dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise@33.000ns - dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise@0.000ns)
+  Data Path Delay:        3.574ns  (logic 1.008ns (28.204%)  route 2.566ns (71.796%))
+  Logic Levels:           6  (CARRY4=2 LUT3=1 LUT4=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.020ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.744ns = ( 36.744 - 33.000 ) 
+    Source Clock Delay      (SCD):    4.369ns
+    Clock Pessimism Removal (CPR):    0.605ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise edge)
+                                                      0.000     0.000 r  
+    BSCAN_X0Y0           BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+                         net (fo=1, routed)           2.752     2.752    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.093     2.845 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+                         net (fo=482, routed)         1.524     4.369    dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/s_bscan_tck
+    SLICE_X86Y323        FDRE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/state_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y323        FDRE (Prop_fdre_C_Q)         0.236     4.605 f  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/state_reg[1]/Q
+                         net (fo=50, routed)          0.693     5.298    dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/state[1]
+    SLICE_X84Y321        LUT4 (Prop_lut4_I3_O)        0.134     5.432 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/curid_inferred_i_24/O
+                         net (fo=2, routed)           0.631     6.062    dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/curid[8]
+    SLICE_X83Y321        LUT6 (Prop_lut6_I3_O)        0.135     6.197 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/state_temp[0]_i_12/O
+                         net (fo=1, routed)           0.000     6.197    dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/state_temp[0]_i_12_n_0
+    SLICE_X83Y321        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.259     6.456 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/state_temp_reg[0]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     6.456    dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/state_temp_reg[0]_i_4_n_0
+    SLICE_X83Y322        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     6.509 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/state_temp_reg[0]_i_3/CO[3]
+                         net (fo=4, routed)           0.600     7.109    dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/state_temp_reg[0]_i_3_n_0
+    SLICE_X85Y323        LUT5 (Prop_lut5_I1_O)        0.054     7.163 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/portno_temp[5]_i_2/O
+                         net (fo=7, routed)           0.642     7.806    dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/portno_temp[5]_i_2_n_0
+    SLICE_X86Y322        LUT3 (Prop_lut3_I1_O)        0.137     7.943 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/portno_temp[0]_i_1/O
+                         net (fo=1, routed)           0.000     7.943    dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/portno_temp[0]_i_1_n_0
+    SLICE_X86Y322        FDRE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/portno_temp_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise edge)
+                                                     33.000    33.000 r  
+    BSCAN_X0Y0           BSCANE2                      0.000    33.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+                         net (fo=1, routed)           2.330    35.330    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.083    35.413 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+                         net (fo=482, routed)         1.331    36.744    dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/s_bscan_tck
+    SLICE_X86Y322        FDRE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/portno_temp_reg[0]/C
+                         clock pessimism              0.605    37.349    
+                         clock uncertainty           -0.035    37.314    
+    SLICE_X86Y322        FDRE (Setup_fdre_C_D)        0.066    37.380    dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/portno_temp_reg[0]
+  -------------------------------------------------------------------
+                         required time                         37.380    
+                         arrival time                          -7.943    
+  -------------------------------------------------------------------
+                         slack                                 29.437    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.060ns  (arrival time - required time)
+  Source:                 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/shift_reg_in_reg[15]/C
+                            (rising edge-triggered cell FDCE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  {rise@0.000ns fall@16.500ns period=33.000ns})
+  Destination:            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_12_15/RAMB/I
+                            (rising edge-triggered cell RAMD32 clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  {rise@0.000ns fall@16.500ns period=33.000ns})
+  Path Group:             dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise@0.000ns - dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise@0.000ns)
+  Data Path Delay:        0.204ns  (logic 0.100ns (49.079%)  route 0.104ns (50.921%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.012ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.676ns
+    Source Clock Delay      (SCD):    2.175ns
+    Clock Pessimism Removal (CPR):    0.489ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise edge)
+                                                      0.000     0.000 r  
+    BSCAN_X0Y0           BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+                         net (fo=1, routed)           1.461     1.461    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026     1.487 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+                         net (fo=482, routed)         0.688     2.175    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/m_bscan_tck[0]
+    SLICE_X97Y320        FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/shift_reg_in_reg[15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X97Y320        FDCE (Prop_fdce_C_Q)         0.100     2.275 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/shift_reg_in_reg[15]/Q
+                         net (fo=2, routed)           0.104     2.379    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_12_15/DIB0
+    SLICE_X98Y320        RAMD32                                       r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_12_15/RAMB/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise edge)
+                                                      0.000     0.000 r  
+    BSCAN_X0Y0           BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+                         net (fo=1, routed)           1.716     1.716    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.030     1.746 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+                         net (fo=482, routed)         0.930     2.676    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_12_15/WCLK
+    SLICE_X98Y320        RAMD32                                       r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_12_15/RAMB/CLK
+                         clock pessimism             -0.489     2.187    
+    SLICE_X98Y320        RAMD32 (Hold_ramd32_CLK_I)
+                                                      0.132     2.319    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_12_15/RAMB
+  -------------------------------------------------------------------
+                         required time                         -2.319    
+                         arrival time                           2.379    
+  -------------------------------------------------------------------
+                         slack                                  0.060    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+Waveform(ns):       { 0.000 16.500 }
+Period(ns):         33.000
+Sources:            { dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK }
+
+Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period        n/a     BUFG/I      n/a            1.408         33.000      31.591     BUFGCTRL_X0Y3  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/I
+Low Pulse Width   Slow    RAMD32/CLK  n/a            0.768         16.500      15.732     SLICE_X94Y319  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_0_5/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK  n/a            0.768         16.500      15.732     SLICE_X94Y319  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_0_5/RAMA/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK
+  To Clock:  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK
+
+Setup :            0  Failing Endpoints,  Worst Slack       13.844ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.063ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        7.232ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             13.844ns  (required time - arrival time)
+  Source:                 eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_bypass_count_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Destination:            eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_bypass_count_reg[12]/CE
+                            (rising edge-triggered cell FDRE clocked by eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Path Group:             eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            16.000ns  (eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK rise@16.000ns - eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK rise@0.000ns)
+  Data Path Delay:        1.917ns  (logic 0.388ns (20.243%)  route 1.529ns (79.757%))
+  Logic Levels:           3  (LUT2=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.026ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.403ns = ( 18.403 - 16.000 ) 
+    Source Clock Delay      (SCD):    2.659ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK rise edge)
+                                                      0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK
+                         net (fo=1, routed)           1.119     1.119    eth_inst0/inst/core_clocking_i/rxoutclk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.093     1.212 r  eth_inst0/inst/core_clocking_i/rxrecclkbufg/O
+                         net (fo=218, routed)         1.447     2.659    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/rxuserclk2
+    SLICE_X132Y256       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_bypass_count_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X132Y256       FDRE (Prop_fdre_C_Q)         0.259     2.918 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_bypass_count_reg[3]/Q
+                         net (fo=2, routed)           0.691     3.609    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_bypass_count_reg[3]
+    SLICE_X133Y257       LUT6 (Prop_lut6_I2_O)        0.043     3.652 f  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/time_out_wait_bypass_i_4__0/O
+                         net (fo=1, routed)           0.098     3.750    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/time_out_wait_bypass_i_4__0_n_0
+    SLICE_X133Y257       LUT5 (Prop_lut5_I4_O)        0.043     3.793 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/time_out_wait_bypass_i_2__0/O
+                         net (fo=2, routed)           0.340     4.133    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/time_out_wait_bypass_i_2__0_n_0
+    SLICE_X134Y257       LUT2 (Prop_lut2_I0_O)        0.043     4.176 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_bypass_count[0]_i_2__0/O
+                         net (fo=13, routed)          0.400     4.576    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_bypass_count[0]_i_2__0_n_0
+    SLICE_X132Y259       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_bypass_count_reg[12]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK rise edge)
+                                                     16.000    16.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000    16.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK
+                         net (fo=1, routed)           1.044    17.044    eth_inst0/inst/core_clocking_i/rxoutclk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.083    17.127 r  eth_inst0/inst/core_clocking_i/rxrecclkbufg/O
+                         net (fo=218, routed)         1.276    18.403    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/rxuserclk2
+    SLICE_X132Y259       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_bypass_count_reg[12]/C
+                         clock pessimism              0.230    18.633    
+                         clock uncertainty           -0.035    18.598    
+    SLICE_X132Y259       FDRE (Setup_fdre_C_CE)      -0.178    18.420    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/wait_bypass_count_reg[12]
+  -------------------------------------------------------------------
+                         required time                         18.420    
+                         arrival time                          -4.576    
+  -------------------------------------------------------------------
+                         slack                                 13.844    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.063ns  (arrival time - required time)
+  Source:                 eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/wr_addr_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Destination:            eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/ram_reg_0_63_3_5/RAMA/WADR4
+                            (rising edge-triggered cell RAMD64E clocked by eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Path Group:             eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK rise@0.000ns - eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK rise@0.000ns)
+  Data Path Delay:        0.223ns  (logic 0.091ns (40.742%)  route 0.132ns (59.258%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.011ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.485ns
+    Source Clock Delay      (SCD):    1.218ns
+    Clock Pessimism Removal (CPR):    0.256ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK rise edge)
+                                                      0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK
+                         net (fo=1, routed)           0.541     0.541    eth_inst0/inst/core_clocking_i/rxoutclk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.567 r  eth_inst0/inst/core_clocking_i/rxrecclkbufg/O
+                         net (fo=218, routed)         0.651     1.218    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/rxuserclk2
+    SLICE_X139Y265       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/wr_addr_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X139Y265       FDRE (Prop_fdre_C_Q)         0.091     1.309 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/wr_addr_reg[4]/Q
+                         net (fo=52, routed)          0.132     1.441    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/ram_reg_0_63_3_5/ADDRD4
+    SLICE_X138Y266       RAMD64E                                      r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/ram_reg_0_63_3_5/RAMA/WADR4
+  -------------------------------------------------------------------    -------------------
+
+                         (clock eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK rise edge)
+                                                      0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK
+                         net (fo=1, routed)           0.581     0.581    eth_inst0/inst/core_clocking_i/rxoutclk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.030     0.611 r  eth_inst0/inst/core_clocking_i/rxrecclkbufg/O
+                         net (fo=218, routed)         0.874     1.485    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/ram_reg_0_63_3_5/WCLK
+    SLICE_X138Y266       RAMD64E                                      r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/ram_reg_0_63_3_5/RAMA/CLK
+                         clock pessimism             -0.256     1.229    
+    SLICE_X138Y266       RAMD64E (Hold_ramd64e_CLK_WADR4)
+                                                      0.149     1.378    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/ram_reg_0_63_3_5/RAMA
+  -------------------------------------------------------------------
+                         required time                         -1.378    
+                         arrival time                           1.441    
+  -------------------------------------------------------------------
+                         slack                                  0.063    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK
+Waveform(ns):       { 0.000 8.000 }
+Period(ns):         16.000
+Sources:            { eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK }
+
+Check Type        Corner  Lib Pin                 Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location            Pin
+Min Period        n/a     GTXE2_CHANNEL/RXUSRCLK  n/a            3.030         16.000      12.970     GTXE2_CHANNEL_X0Y9  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXUSRCLK
+Low Pulse Width   Slow    RAMD64E/CLK             n/a            0.768         8.000       7.232      SLICE_X138Y265      eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/ram_reg_0_63_0_2/RAMA/CLK
+High Pulse Width  Slow    RAMD64E/CLK             n/a            0.768         8.000       7.232      SLICE_X138Y265      eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/ram_reg_0_63_0_2/RAMA/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+  To Clock:  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        5.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+Waveform(ns):       { 0.000 8.000 }
+Period(ns):         16.000
+Sources:            { eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK }
+
+Check Type        Corner  Lib Pin                 Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location            Pin
+Min Period        n/a     GTXE2_CHANNEL/TXOUTCLK  n/a            2.424         16.000      13.576     GTXE2_CHANNEL_X0Y9  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+Max Period        n/a     MMCME2_ADV/CLKIN1       n/a            100.000       16.000      84.000     MMCME2_ADV_X0Y3     eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKIN1
+Low Pulse Width   Slow    MMCME2_ADV/CLKIN1       n/a            3.000         8.000       5.000      MMCME2_ADV_X0Y3     eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKIN1
+High Pulse Width  Slow    MMCME2_ADV/CLKIN1       n/a            3.000         8.000       5.000      MMCME2_ADV_X0Y3     eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKIN1
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clkfbout
+  To Clock:  clkfbout
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack       14.929ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clkfbout
+Waveform(ns):       { 0.000 8.000 }
+Period(ns):         16.000
+Sources:            { eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKFBOUT }
+
+Check Type  Corner  Lib Pin              Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period  n/a     MMCME2_ADV/CLKFBOUT  n/a            1.071         16.000      14.929     MMCME2_ADV_X0Y3  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKFBOUT
+Max Period  n/a     MMCME2_ADV/CLKFBIN   n/a            100.000       16.000      84.000     MMCME2_ADV_X0Y3  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKFBIN
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clkout0
+  To Clock:  clkout0
+
+Setup :            0  Failing Endpoints,  Worst Slack        1.632ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.061ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        3.232ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             1.632ns  (required time - arrival time)
+  Source:                 u_ila_0/inst/ila_core_inst/u_ila_regs/U_XSDB_SLAVE/G_1PIPE_IFACE.s_di_r_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_ila_0/inst/ila_core_inst/u_ila_regs/MU_SRL[14].mu_srl_reg/shadow_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clkout0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clkout0 rise@8.000ns - clkout0 rise@0.000ns)
+  Data Path Delay:        6.066ns  (logic 0.266ns (4.385%)  route 5.800ns (95.615%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.291ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.104ns = ( 13.104 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.801ns
+    Clock Pessimism Removal (CPR):    0.406ns
+  Clock Uncertainty:      0.077ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.136ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout0 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           1.119     1.119    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.093     1.212 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           1.421     2.633    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.077     2.710 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.465     4.175    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.093     4.268 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       1.533     5.801    u_ila_0/inst/ila_core_inst/u_ila_regs/U_XSDB_SLAVE/sl_iport_i[1]
+    SLICE_X99Y321        FDRE                                         r  u_ila_0/inst/ila_core_inst/u_ila_regs/U_XSDB_SLAVE/G_1PIPE_IFACE.s_di_r_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X99Y321        FDRE (Prop_fdre_C_Q)         0.223     6.024 r  u_ila_0/inst/ila_core_inst/u_ila_regs/U_XSDB_SLAVE/G_1PIPE_IFACE.s_di_r_reg[7]/Q
+                         net (fo=91, routed)          5.800    11.824    u_ila_0/inst/ila_core_inst/u_ila_regs/MU_SRL[14].mu_srl_reg/s_di_i[7]
+    SLICE_X86Y275        LUT6 (Prop_lut6_I1_O)        0.043    11.867 r  u_ila_0/inst/ila_core_inst/u_ila_regs/MU_SRL[14].mu_srl_reg/shadow[7]_i_1/O
+                         net (fo=1, routed)           0.000    11.867    u_ila_0/inst/ila_core_inst/u_ila_regs/MU_SRL[14].mu_srl_reg/shadow[7]
+    SLICE_X86Y275        FDRE                                         r  u_ila_0/inst/ila_core_inst/u_ila_regs/MU_SRL[14].mu_srl_reg/shadow_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout0 rise edge)    8.000     8.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     8.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           1.044     9.044    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.083     9.127 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           1.267    10.394    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.073    10.467 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.355    11.822    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.083    11.905 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       1.199    13.104    u_ila_0/inst/ila_core_inst/u_ila_regs/MU_SRL[14].mu_srl_reg/s_dclk_i
+    SLICE_X86Y275        FDRE                                         r  u_ila_0/inst/ila_core_inst/u_ila_regs/MU_SRL[14].mu_srl_reg/shadow_reg[7]/C
+                         clock pessimism              0.406    13.510    
+                         clock uncertainty           -0.077    13.433    
+    SLICE_X86Y275        FDRE (Setup_fdre_C_D)        0.065    13.498    u_ila_0/inst/ila_core_inst/u_ila_regs/MU_SRL[14].mu_srl_reg/shadow_reg[7]
+  -------------------------------------------------------------------
+                         required time                         13.498    
+                         arrival time                         -11.867    
+  -------------------------------------------------------------------
+                         slack                                  1.632    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.061ns  (arrival time - required time)
+  Source:                 u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/probeDelay1_reg[23]/C
+                            (rising edge-triggered cell FDRE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[4].U_ALL_SRL_SLICE/I_IS_TERMINATION_SLICE_W_OUTPUT_REG.DOUT_O_reg/D
+                            (rising edge-triggered cell FDRE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clkout0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout0 rise@0.000ns - clkout0 rise@0.000ns)
+  Data Path Delay:        0.397ns  (logic 0.276ns (69.494%)  route 0.121ns (30.506%))
+  Logic Levels:           4  (CARRY4=3 SRL16E=1)
+  Clock Path Skew:        0.297ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.095ns
+    Source Clock Delay      (SCD):    2.446ns
+    Clock Pessimism Removal (CPR):    0.352ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout0 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           0.541     0.541    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.026     0.567 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           0.606     1.173    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.050     1.223 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.574     1.797    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.026     1.823 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       0.623     2.446    u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/CLK_I
+    SLICE_X105Y298       FDRE                                         r  u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/probeDelay1_reg[23]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X105Y298       FDRE (Prop_fdre_C_Q)         0.091     2.537 r  u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/probeDelay1_reg[23]/Q
+                         net (fo=2, routed)           0.120     2.657    u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[2].U_ALL_SRL_SLICE/u_srlD/I3
+    SLICE_X104Y298       SRL16E (Prop_srl16e_A3_Q)    0.066     2.723 r  u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[2].U_ALL_SRL_SLICE/u_srlD/S2/Q
+                         net (fo=1, routed)           0.000     2.723    u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[2].U_ALL_SRL_SLICE/mux_di[3]
+    SLICE_X104Y298       CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.065     2.788 r  u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[2].U_ALL_SRL_SLICE/u_carry4_inst/CO[3]
+                         net (fo=1, routed)           0.000     2.788    u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[3].U_ALL_SRL_SLICE/CI_I
+    SLICE_X104Y299       CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.027     2.815 r  u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[3].U_ALL_SRL_SLICE/u_carry4_inst/CO[3]
+                         net (fo=1, routed)           0.001     2.816    u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[4].U_ALL_SRL_SLICE/DOUT_O
+    SLICE_X104Y300       CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.027     2.843 r  u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[4].U_ALL_SRL_SLICE/u_carry4_inst/CO[3]
+                         net (fo=1, routed)           0.000     2.843    u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[4].U_ALL_SRL_SLICE/muxcy_lo[3]
+    SLICE_X104Y300       FDRE                                         r  u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[4].U_ALL_SRL_SLICE/I_IS_TERMINATION_SLICE_W_OUTPUT_REG.DOUT_O_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout0 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           0.581     0.581    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.030     0.611 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           0.816     1.427    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.053     1.480 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.637     2.117    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.030     2.147 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       0.948     3.095    u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[4].U_ALL_SRL_SLICE/CLK_I
+    SLICE_X104Y300       FDRE                                         r  u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[4].U_ALL_SRL_SLICE/I_IS_TERMINATION_SLICE_W_OUTPUT_REG.DOUT_O_reg/C
+                         clock pessimism             -0.352     2.743    
+    SLICE_X104Y300       FDRE (Hold_fdre_C_D)         0.039     2.782    u_ila_0/inst/ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[2].U_TC/allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst/DUT/I_WHOLE_SLICE.G_SLICE_IDX[4].U_ALL_SRL_SLICE/I_IS_TERMINATION_SLICE_W_OUTPUT_REG.DOUT_O_reg
+  -------------------------------------------------------------------
+                         required time                         -2.782    
+                         arrival time                           2.843    
+  -------------------------------------------------------------------
+                         slack                                  0.061    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clkout0
+Waveform(ns):       { 0.000 4.000 }
+Period(ns):         8.000
+Sources:            { eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0 }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.095         8.000       5.905      RAMB36_X3Y55     u_ila_0/inst/ila_core_inst/ila_trace_memory_inst/SUBCORE_RAM_BLK_MEM_1.trace_block_memory/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram/CLKARDCLK
+Max Period        n/a     MMCME2_ADV/CLKOUT0  n/a            213.360       8.000       205.360    MMCME2_ADV_X0Y3  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+Low Pulse Width   Slow    RAMD32/CLK          n/a            0.768         4.000       3.232      SLICE_X98Y313    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_0_5/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK          n/a            0.768         4.000       3.232      SLICE_X98Y313    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_0_5/RAMA/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clkout1
+  To Clock:  clkout1
+
+Setup :            0  Failing Endpoints,  Worst Slack       13.524ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.146ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        7.600ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             13.524ns  (required time - arrival time)
+  Source:                 eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/wait_bypass_count_reg[16]/C
+                            (rising edge-triggered cell FDRE clocked by clkout1  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Destination:            eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/wait_bypass_count_reg[16]/CE
+                            (rising edge-triggered cell FDRE clocked by clkout1  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Path Group:             clkout1
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            16.000ns  (clkout1 rise@16.000ns - clkout1 rise@0.000ns)
+  Data Path Delay:        2.190ns  (logic 0.352ns (16.070%)  route 1.838ns (83.930%))
+  Logic Levels:           3  (LUT2=1 LUT4=1 LUT6=1)
+  Clock Path Skew:        0.000ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.174ns = ( 21.174 - 16.000 ) 
+    Source Clock Delay      (SCD):    5.704ns
+    Clock Pessimism Removal (CPR):    0.530ns
+  Clock Uncertainty:      0.085ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.154ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           1.119     1.119    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.093     1.212 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           1.421     2.633    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                      0.077     2.710 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT1
+                         net (fo=1, routed)           1.465     4.175    eth_inst0/inst/core_clocking_i/clkout1
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.093     4.268 r  eth_inst0/inst/core_clocking_i/bufg_userclk/O
+                         net (fo=177, routed)         1.436     5.704    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/userclk
+    SLICE_X140Y278       FDRE                                         r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/wait_bypass_count_reg[16]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X140Y278       FDRE (Prop_fdre_C_Q)         0.223     5.927 f  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/wait_bypass_count_reg[16]/Q
+                         net (fo=2, routed)           0.463     6.390    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/wait_bypass_count_reg[16]_0[15]
+    SLICE_X141Y276       LUT4 (Prop_lut4_I0_O)        0.043     6.433 r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/time_out_wait_bypass_i_3/O
+                         net (fo=1, routed)           0.521     6.955    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/time_out_wait_bypass_i_3_n_0
+    SLICE_X141Y275       LUT6 (Prop_lut6_I0_O)        0.043     6.998 r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/time_out_wait_bypass_i_2/O
+                         net (fo=2, routed)           0.266     7.264    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/time_out_wait_bypass_i_2_n_0
+    SLICE_X139Y274       LUT2 (Prop_lut2_I0_O)        0.043     7.307 r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/wait_bypass_count[0]_i_2/O
+                         net (fo=17, routed)          0.588     7.894    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/wait_bypass_count[0]_i_2_n_0
+    SLICE_X140Y278       FDRE                                         r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/wait_bypass_count_reg[16]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1 rise edge)   16.000    16.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000    16.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           1.044    17.044    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.083    17.127 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           1.267    18.394    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                      0.073    18.467 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT1
+                         net (fo=1, routed)           1.355    19.822    eth_inst0/inst/core_clocking_i/clkout1
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.083    19.905 r  eth_inst0/inst/core_clocking_i/bufg_userclk/O
+                         net (fo=177, routed)         1.269    21.174    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/userclk
+    SLICE_X140Y278       FDRE                                         r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/wait_bypass_count_reg[16]/C
+                         clock pessimism              0.530    21.704    
+                         clock uncertainty           -0.085    21.619    
+    SLICE_X140Y278       FDRE (Setup_fdre_C_CE)      -0.201    21.418    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/wait_bypass_count_reg[16]
+  -------------------------------------------------------------------
+                         required time                         21.418    
+                         arrival time                          -7.894    
+  -------------------------------------------------------------------
+                         slack                                 13.524    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.146ns  (arrival time - required time)
+  Source:                 eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/run_phase_alignment_int_s3_reg/C
+                            (rising edge-triggered cell FDRE clocked by clkout1  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Destination:            eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/time_out_wait_bypass_reg/D
+                            (rising edge-triggered cell FDRE clocked by clkout1  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Path Group:             clkout1
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1 rise@0.000ns - clkout1 rise@0.000ns)
+  Data Path Delay:        0.236ns  (logic 0.128ns (54.323%)  route 0.108ns (45.677%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.030ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.014ns
+    Source Clock Delay      (SCD):    2.467ns
+    Clock Pessimism Removal (CPR):    0.517ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           0.541     0.541    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.026     0.567 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           0.606     1.173    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                      0.050     1.223 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.574     1.797    eth_inst0/inst/core_clocking_i/clkout1
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.026     1.823 r  eth_inst0/inst/core_clocking_i/bufg_userclk/O
+                         net (fo=177, routed)         0.644     2.467    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/userclk
+    SLICE_X141Y274       FDRE                                         r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/run_phase_alignment_int_s3_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X141Y274       FDRE (Prop_fdre_C_Q)         0.100     2.567 r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/run_phase_alignment_int_s3_reg/Q
+                         net (fo=2, routed)           0.108     2.675    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/run_phase_alignment_int_s3
+    SLICE_X139Y274       LUT4 (Prop_lut4_I3_O)        0.028     2.703 r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/time_out_wait_bypass_i_1/O
+                         net (fo=1, routed)           0.000     2.703    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/time_out_wait_bypass_i_1_n_0
+    SLICE_X139Y274       FDRE                                         r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/time_out_wait_bypass_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           0.581     0.581    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.030     0.611 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           0.816     1.427    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                      0.053     1.480 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.637     2.117    eth_inst0/inst/core_clocking_i/clkout1
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.030     2.147 r  eth_inst0/inst/core_clocking_i/bufg_userclk/O
+                         net (fo=177, routed)         0.867     3.014    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/userclk
+    SLICE_X139Y274       FDRE                                         r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/time_out_wait_bypass_reg/C
+                         clock pessimism             -0.517     2.497    
+    SLICE_X139Y274       FDRE (Hold_fdre_C_D)         0.060     2.557    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/time_out_wait_bypass_reg
+  -------------------------------------------------------------------
+                         required time                         -2.557    
+                         arrival time                           2.703    
+  -------------------------------------------------------------------
+                         slack                                  0.146    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clkout1
+Waveform(ns):       { 0.000 8.000 }
+Period(ns):         16.000
+Sources:            { eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT1 }
+
+Check Type        Corner  Lib Pin                 Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location            Pin
+Min Period        n/a     GTXE2_CHANNEL/TXUSRCLK  n/a            3.030         16.000      12.970     GTXE2_CHANNEL_X0Y9  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXUSRCLK
+Max Period        n/a     MMCME2_ADV/CLKOUT1      n/a            213.360       16.000      197.360    MMCME2_ADV_X0Y3     eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT1
+Low Pulse Width   Slow    FDRE/C                  n/a            0.400         8.000       7.600      SLICE_X145Y263      eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txcharisk_int_reg[1]/C
+High Pulse Width  Slow    FDRE/C                  n/a            0.350         8.000       7.650      SLICE_X145Y263      eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txbufstatus_reg_reg[1]/C
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  sgmii_clk
+  To Clock:  sgmii_clk
+
+Setup :            0  Failing Endpoints,  Worst Slack        7.029ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.172ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        2.286ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             7.029ns  (required time - arrival time)
+  Source:                 eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[126]_srl31/CLK
+                            (rising edge-triggered cell SRLC32E clocked by sgmii_clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[127]/D
+                            (rising edge-triggered cell FDRE clocked by sgmii_clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sgmii_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sgmii_clk rise@8.000ns - sgmii_clk rise@0.000ns)
+  Data Path Delay:        1.000ns  (logic 1.000ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.000ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.818ns = ( 11.818 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.011ns
+    Clock Pessimism Removal (CPR):    1.193ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sgmii_clk rise edge)
+                                                      0.000     0.000 r  
+    G8                                                0.000     0.000 r  SGMIICLK_Q0_P (IN)
+                         net (fo=0)                   0.000     0.000    SGMIICLK_Q0_P
+    G8                   IBUF (Prop_ibuf_I_O)         0.000     0.000 r  SGMIICLK_Q0_P_IBUF_inst/O
+                         net (fo=1, routed)           0.000     0.000    eth_inst0/inst/core_clocking_i/gtrefclk_p
+    IBUFDS_GTE2_X0Y4     IBUFDS_GTE2 (Prop_ibufds_gte2_I_O)
+                                                      2.355     2.355 r  eth_inst0/inst/core_clocking_i/ibufds_gtrefclk/O
+                         net (fo=4, routed)           1.119     3.475    eth_inst0/inst/core_clocking_i/gtrefclk_out
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.093     3.568 r  eth_inst0/inst/core_clocking_i/bufg_gtrefclk/O
+                         net (fo=20, routed)          1.443     5.011    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/gtrefclk_bufg
+    SLICE_X126Y259       SRLC32E                                      r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[126]_srl31/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X126Y259       SRLC32E (Prop_srlc32e_CLK_Q)
+                                                      1.000     6.011 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[126]_srl31/Q
+                         net (fo=1, routed)           0.000     6.011    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[126]_srl31_n_0
+    SLICE_X126Y259       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[127]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sgmii_clk rise edge)
+                                                      8.000     8.000 r  
+    G8                                                0.000     8.000 r  SGMIICLK_Q0_P (IN)
+                         net (fo=0)                   0.000     8.000    SGMIICLK_Q0_P
+    G8                   IBUF (Prop_ibuf_I_O)         0.000     8.000 r  SGMIICLK_Q0_P_IBUF_inst/O
+                         net (fo=1, routed)           0.000     8.000    eth_inst0/inst/core_clocking_i/gtrefclk_p
+    IBUFDS_GTE2_X0Y4     IBUFDS_GTE2 (Prop_ibufds_gte2_I_O)
+                                                      1.418     9.418 r  eth_inst0/inst/core_clocking_i/ibufds_gtrefclk/O
+                         net (fo=4, routed)           1.044    10.463    eth_inst0/inst/core_clocking_i/gtrefclk_out
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.083    10.546 r  eth_inst0/inst/core_clocking_i/bufg_gtrefclk/O
+                         net (fo=20, routed)          1.272    11.818    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/gtrefclk_bufg
+    SLICE_X126Y259       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[127]/C
+                         clock pessimism              1.193    13.011    
+                         clock uncertainty           -0.035    12.975    
+    SLICE_X126Y259       FDRE (Setup_fdre_C_D)        0.064    13.039    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[127]
+  -------------------------------------------------------------------
+                         required time                         13.039    
+                         arrival time                          -6.011    
+  -------------------------------------------------------------------
+                         slack                                  7.029    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.172ns  (arrival time - required time)
+  Source:                 eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[63]_srl32/CLK
+                            (rising edge-triggered cell SRLC32E clocked by sgmii_clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[95]_srl32/D
+                            (rising edge-triggered cell SRLC32E clocked by sgmii_clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sgmii_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sgmii_clk rise@0.000ns - sgmii_clk rise@0.000ns)
+  Data Path Delay:        0.271ns  (logic 0.271ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.000ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.219ns
+    Source Clock Delay      (SCD):    1.659ns
+    Clock Pessimism Removal (CPR):    0.560ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sgmii_clk rise edge)
+                                                      0.000     0.000 r  
+    G8                                                0.000     0.000 r  SGMIICLK_Q0_P (IN)
+                         net (fo=0)                   0.000     0.000    SGMIICLK_Q0_P
+    G8                   IBUF (Prop_ibuf_I_O)         0.000     0.000 r  SGMIICLK_Q0_P_IBUF_inst/O
+                         net (fo=1, routed)           0.000     0.000    eth_inst0/inst/core_clocking_i/gtrefclk_p
+    IBUFDS_GTE2_X0Y4     IBUFDS_GTE2 (Prop_ibufds_gte2_I_O)
+                                                      0.441     0.441 r  eth_inst0/inst/core_clocking_i/ibufds_gtrefclk/O
+                         net (fo=4, routed)           0.541     0.983    eth_inst0/inst/core_clocking_i/gtrefclk_out
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.026     1.009 r  eth_inst0/inst/core_clocking_i/bufg_gtrefclk/O
+                         net (fo=20, routed)          0.650     1.659    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/gtrefclk_bufg
+    SLICE_X126Y259       SRLC32E                                      r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[63]_srl32/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X126Y259       SRLC32E (Prop_srlc32e_CLK_Q31)
+                                                      0.271     1.930 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[63]_srl32/Q31
+                         net (fo=1, routed)           0.000     1.930    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[63]_srl32_n_1
+    SLICE_X126Y259       SRLC32E                                      r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[95]_srl32/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sgmii_clk rise edge)
+                                                      0.000     0.000 r  
+    G8                                                0.000     0.000 r  SGMIICLK_Q0_P (IN)
+                         net (fo=0)                   0.000     0.000    SGMIICLK_Q0_P
+    G8                   IBUF (Prop_ibuf_I_O)         0.000     0.000 r  SGMIICLK_Q0_P_IBUF_inst/O
+                         net (fo=1, routed)           0.000     0.000    eth_inst0/inst/core_clocking_i/gtrefclk_p
+    IBUFDS_GTE2_X0Y4     IBUFDS_GTE2 (Prop_ibufds_gte2_I_O)
+                                                      0.732     0.732 r  eth_inst0/inst/core_clocking_i/ibufds_gtrefclk/O
+                         net (fo=4, routed)           0.581     1.314    eth_inst0/inst/core_clocking_i/gtrefclk_out
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.030     1.344 r  eth_inst0/inst/core_clocking_i/bufg_gtrefclk/O
+                         net (fo=20, routed)          0.875     2.219    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/gtrefclk_bufg
+    SLICE_X126Y259       SRLC32E                                      r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[95]_srl32/CLK
+                         clock pessimism             -0.560     1.659    
+    SLICE_X126Y259       SRLC32E (Hold_srlc32e_CLK_D)
+                                                      0.099     1.758    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllreset_wait_reg[95]_srl32
+  -------------------------------------------------------------------
+                         required time                         -1.758    
+                         arrival time                           1.930    
+  -------------------------------------------------------------------
+                         slack                                  0.172    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         sgmii_clk
+Waveform(ns):       { 0.000 4.000 }
+Period(ns):         8.000
+Sources:            { SGMIICLK_Q0_P }
+
+Check Type        Corner  Lib Pin               Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location            Pin
+Min Period        n/a     GTXE2_CHANNEL/DRPCLK  n/a            5.714         8.000       2.286      GTXE2_CHANNEL_X0Y9  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/DRPCLK
+Low Pulse Width   Slow    SRLC32E/CLK           n/a            0.642         4.000       3.358      SLICE_X142Y267      eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllpd_wait_reg[31]_srl32/CLK
+High Pulse Width  Slow    SRLC32E/CLK           n/a            0.642         4.000       3.358      SLICE_X142Y267      eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/cpll_railing0_i/cpllpd_wait_reg[31]_srl32/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clkout0
+  To Clock:  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+
+Setup :            0  Failing Endpoints,  Worst Slack        7.348ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             7.348ns  (required time - arrival time)
+  Source:                 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  {rise@0.000ns fall@16.500ns period=33.000ns})
+  Path Group:             dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (MaxDelay Path 8.000ns)
+  Data Path Delay:        0.563ns  (logic 0.204ns (36.264%)  route 0.359ns (63.736%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 8.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X91Y312                                     0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[1]/C
+    SLICE_X91Y312        FDCE (Prop_fdce_C_Q)         0.204     0.204 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[1]/Q
+                         net (fo=1, routed)           0.359     0.563    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q[1]
+    SLICE_X92Y312        FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                    8.000     8.000    
+    SLICE_X92Y312        FDCE (Setup_fdce_C_D)       -0.089     7.911    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[1]
+  -------------------------------------------------------------------
+                         required time                          7.911    
+                         arrival time                          -0.563    
+  -------------------------------------------------------------------
+                         slack                                  7.348    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clkout0
+  To Clock:  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK
+
+Setup :            0  Failing Endpoints,  Worst Slack        7.340ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             7.340ns  (required time - arrival time)
+  Source:                 eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/rd_addr_gray_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/reclock_rd_addrgray[0].sync_rd_addrgray/data_sync_reg1/D
+                            (rising edge-triggered cell FDRE clocked by eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Path Group:             eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (MaxDelay Path 8.000ns)
+  Data Path Delay:        0.651ns  (logic 0.259ns (39.801%)  route 0.392ns (60.199%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 8.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X136Y270                                    0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/rd_addr_gray_reg[0]/C
+    SLICE_X136Y270       FDRE (Prop_fdre_C_Q)         0.259     0.259 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/rd_addr_gray_reg[0]/Q
+                         net (fo=1, routed)           0.392     0.651    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/reclock_rd_addrgray[0].sync_rd_addrgray/Q[0]
+    SLICE_X140Y270       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/reclock_rd_addrgray[0].sync_rd_addrgray/data_sync_reg1/D
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                    8.000     8.000    
+    SLICE_X140Y270       FDRE (Setup_fdre_C_D)       -0.009     7.991    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/reclock_rd_addrgray[0].sync_rd_addrgray/data_sync_reg1
+  -------------------------------------------------------------------
+                         required time                          7.991    
+                         arrival time                          -0.651    
+  -------------------------------------------------------------------
+                         slack                                  7.340    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_out1_clk_wiz_0
+  To Clock:  clkout0
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.463ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.156ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.463ns  (required time - arrival time)
+  Source:                 sys_rstn_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            an_restart_config_reg/D
+                            (rising edge-triggered cell FDRE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clkout0
+  Path Type:              Setup (Max at Fast Process Corner)
+  Requirement:            4.000ns  (clkout0 rise@24.000ns - clk_out1_clk_wiz_0 rise@20.000ns)
+  Data Path Delay:        6.316ns  (logic 0.159ns (2.518%)  route 6.157ns (97.482%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        3.032ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.441ns = ( 26.441 - 24.000 ) 
+    Source Clock Delay      (SCD):    -0.591ns = ( 19.409 - 20.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.285ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.265ns
+    Phase Error              (PE):    0.148ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                     20.000    20.000 r  
+    AD12                                              0.000    20.000 r  SYSCLK_P (IN)
+                         net (fo=0)                   0.000    20.000    clk_mgmt/inst/clk_in1_p
+    AD12                 IBUFDS (Prop_ibufds_I_O)     0.470    20.470 r  clk_mgmt/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.553    21.023    clk_mgmt/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.493    17.530 r  clk_mgmt/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.007    18.537    clk_mgmt/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.030    18.567 r  clk_mgmt/inst/clkout1_buf/O
+                         net (fo=606, routed)         0.842    19.409    clk1_w
+    SLICE_X119Y267       FDRE                                         r  sys_rstn_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X119Y267       FDRE (Prop_fdre_C_Q)         0.124    19.533 r  sys_rstn_reg/Q
+                         net (fo=3, routed)           6.157    25.689    sys_rstn
+    SLICE_X121Y268       LUT5 (Prop_lut5_I3_O)        0.035    25.724 r  an_restart_config_i_1/O
+                         net (fo=1, routed)           0.000    25.724    an_restart_config_i_1_n_0
+    SLICE_X121Y268       FDRE                                         r  an_restart_config_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout0 rise edge)   24.000    24.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000    24.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           0.541    24.541    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.026    24.567 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           0.606    25.173    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.050    25.223 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.574    25.797    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.026    25.823 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       0.618    26.441    userclk2_w
+    SLICE_X121Y268       FDRE                                         r  an_restart_config_reg/C
+                         clock pessimism              0.000    26.441    
+                         clock uncertainty           -0.285    26.156    
+    SLICE_X121Y268       FDRE (Setup_fdre_C_D)        0.031    26.187    an_restart_config_reg
+  -------------------------------------------------------------------
+                         required time                         26.187    
+                         arrival time                         -25.724    
+  -------------------------------------------------------------------
+                         slack                                  0.463    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.156ns  (arrival time - required time)
+  Source:                 sys_rstn_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            an_restart_config_cnt_reg[24]/R
+                            (rising edge-triggered cell FDRE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clkout0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clkout0 rise@0.000ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        7.823ns  (logic 0.214ns (2.736%)  route 7.609ns (97.264%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Path Skew:        7.356ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    5.696ns
+    Source Clock Delay      (SCD):    -1.660ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.285ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.265ns
+    Phase Error              (PE):    0.148ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    AD12                                              0.000     0.000 r  SYSCLK_P (IN)
+                         net (fo=0)                   0.000     0.000    clk_mgmt/inst/clk_in1_p
+    AD12                 IBUFDS (Prop_ibufds_I_O)     0.803     0.803 r  clk_mgmt/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.986     1.789    clk_mgmt/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.759    -4.970 r  clk_mgmt/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           2.005    -2.965    clk_mgmt/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.083    -2.882 r  clk_mgmt/inst/clkout1_buf/O
+                         net (fo=606, routed)         1.222    -1.660    clk1_w
+    SLICE_X119Y267       FDRE                                         r  sys_rstn_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X119Y267       FDRE (Prop_fdre_C_Q)         0.178    -1.482 f  sys_rstn_reg/Q
+                         net (fo=3, routed)           1.714     0.233    sys_rstn
+    SLICE_X121Y268       LUT1 (Prop_lut1_I0_O)        0.036     0.269 r  eth_inst0_i_1/O
+                         net (fo=37, routed)          5.894     6.163    an_restart_config_cnt__0[0]
+    SLICE_X123Y273       FDRE                                         r  an_restart_config_cnt_reg[24]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout0 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           1.119     1.119    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.093     1.212 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           1.421     2.633    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.077     2.710 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.465     4.175    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.093     4.268 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       1.428     5.696    userclk2_w
+    SLICE_X123Y273       FDRE                                         r  an_restart_config_cnt_reg[24]/C
+                         clock pessimism              0.000     5.696    
+                         clock uncertainty            0.285     5.981    
+    SLICE_X123Y273       FDRE (Hold_fdre_C_R)         0.026     6.007    an_restart_config_cnt_reg[24]
+  -------------------------------------------------------------------
+                         required time                         -6.007    
+                         arrival time                           6.163    
+  -------------------------------------------------------------------
+                         slack                                  0.156    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+  To Clock:  clkout0
+
+Setup :            0  Failing Endpoints,  Worst Slack       32.363ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             32.363ns  (required time - arrival time)
+  Source:                 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  {rise@0.000ns fall@16.500ns period=33.000ns})
+  Destination:            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]/D
+                            (rising edge-triggered cell FDCE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clkout0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            33.000ns  (MaxDelay Path 33.000ns)
+  Data Path Delay:        0.628ns  (logic 0.259ns (41.265%)  route 0.369ns (58.735%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 33.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X94Y321                                     0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]/C
+    SLICE_X94Y321        FDCE (Prop_fdce_C_Q)         0.259     0.259 r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.wr_pntr_gc_reg[2]/Q
+                         net (fo=1, routed)           0.369     0.628    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q[2]
+    SLICE_X95Y321        FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                   33.000    33.000    
+    SLICE_X95Y321        FDCE (Setup_fdce_C_D)       -0.009    32.991    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gnxpm_cdc.gsync_stage[1].rd_stg_inst/Q_reg_reg[2]
+  -------------------------------------------------------------------
+                         required time                         32.991    
+                         arrival time                          -0.628    
+  -------------------------------------------------------------------
+                         slack                                 32.363    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK
+  To Clock:  clkout0
+
+Setup :            0  Failing Endpoints,  Worst Slack       15.434ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             15.434ns  (required time - arrival time)
+  Source:                 eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/wr_addr_gray_reg[4]/C
+                            (rising edge-triggered cell FDSE clocked by eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/RXOUTCLK  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Destination:            eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/reclock_wr_addrgray[4].sync_wr_addrgray/data_sync_reg1/D
+                            (rising edge-triggered cell FDRE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clkout0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            16.000ns  (MaxDelay Path 16.000ns)
+  Data Path Delay:        0.587ns  (logic 0.223ns (37.960%)  route 0.364ns (62.040%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 16.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X139Y263                                    0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/wr_addr_gray_reg[4]/C
+    SLICE_X139Y263       FDSE (Prop_fdse_C_Q)         0.223     0.223 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/wr_addr_gray_reg[4]/Q
+                         net (fo=1, routed)           0.364     0.587    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/reclock_wr_addrgray[4].sync_wr_addrgray/data_sync_reg1_0[0]
+    SLICE_X138Y263       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/reclock_wr_addrgray[4].sync_wr_addrgray/data_sync_reg1/D
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                   16.000    16.000    
+    SLICE_X138Y263       FDRE (Setup_fdre_C_D)        0.021    16.021    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/rx_elastic_buffer_inst/reclock_wr_addrgray[4].sync_wr_addrgray/data_sync_reg1
+  -------------------------------------------------------------------
+                         required time                         16.021    
+                         arrival time                          -0.587    
+  -------------------------------------------------------------------
+                         slack                                 15.434    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clkout1
+  To Clock:  clkout0
+
+Setup :            0  Failing Endpoints,  Worst Slack        5.900ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.136ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             5.900ns  (required time - arrival time)
+  Source:                 eth_inst1/inst/transceiver_inst/rxdata_reg_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clkout1  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Destination:            eth_inst1/inst/transceiver_inst/rxdata_double_reg[8]/D
+                            (rising edge-triggered cell FDRE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clkout0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clkout0 rise@8.000ns - clkout1 rise@0.000ns)
+  Data Path Delay:        1.586ns  (logic 0.223ns (14.063%)  route 1.363ns (85.937%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.290ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.182ns = ( 13.182 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.715ns
+    Clock Pessimism Removal (CPR):    0.243ns
+  Clock Uncertainty:      0.205ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.154ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           1.119     1.119    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.093     1.212 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           1.421     2.633    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                      0.077     2.710 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT1
+                         net (fo=1, routed)           1.465     4.175    eth_inst0/inst/core_clocking_i/clkout1
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.093     4.268 r  eth_inst0/inst/core_clocking_i/bufg_userclk/O
+                         net (fo=177, routed)         1.447     5.715    eth_inst1/inst/transceiver_inst/userclk
+    SLICE_X144Y286       FDRE                                         r  eth_inst1/inst/transceiver_inst/rxdata_reg_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X144Y286       FDRE (Prop_fdre_C_Q)         0.223     5.938 r  eth_inst1/inst/transceiver_inst/rxdata_reg_reg[8]/Q
+                         net (fo=1, routed)           1.363     7.301    eth_inst1/inst/transceiver_inst/rxdata_reg[8]
+    SLICE_X143Y286       FDRE                                         r  eth_inst1/inst/transceiver_inst/rxdata_double_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout0 rise edge)    8.000     8.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     8.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           1.044     9.044    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.083     9.127 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           1.267    10.394    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.073    10.467 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.355    11.822    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.083    11.905 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       1.277    13.182    eth_inst1/inst/transceiver_inst/userclk2
+    SLICE_X143Y286       FDRE                                         r  eth_inst1/inst/transceiver_inst/rxdata_double_reg[8]/C
+                         clock pessimism              0.243    13.425    
+                         clock uncertainty           -0.205    13.220    
+    SLICE_X143Y286       FDRE (Setup_fdre_C_D)       -0.019    13.201    eth_inst1/inst/transceiver_inst/rxdata_double_reg[8]
+  -------------------------------------------------------------------
+                         required time                         13.201    
+                         arrival time                          -7.301    
+  -------------------------------------------------------------------
+                         slack                                  5.900    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.136ns  (arrival time - required time)
+  Source:                 eth_inst1/inst/transceiver_inst/rxdata_reg_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by clkout1  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Destination:            eth_inst1/inst/transceiver_inst/rxdata_double_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clkout0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout0 rise@0.000ns - clkout1 rise@0.000ns)
+  Data Path Delay:        0.676ns  (logic 0.100ns (14.791%)  route 0.576ns (85.209%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.291ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.025ns
+    Source Clock Delay      (SCD):    2.477ns
+    Clock Pessimism Removal (CPR):    0.257ns
+  Clock Uncertainty:      0.205ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.154ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           0.541     0.541    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.026     0.567 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           0.606     1.173    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                      0.050     1.223 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.574     1.797    eth_inst0/inst/core_clocking_i/clkout1
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.026     1.823 r  eth_inst0/inst/core_clocking_i/bufg_userclk/O
+                         net (fo=177, routed)         0.654     2.477    eth_inst1/inst/transceiver_inst/userclk
+    SLICE_X144Y287       FDRE                                         r  eth_inst1/inst/transceiver_inst/rxdata_reg_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X144Y287       FDRE (Prop_fdre_C_Q)         0.100     2.577 r  eth_inst1/inst/transceiver_inst/rxdata_reg_reg[7]/Q
+                         net (fo=1, routed)           0.576     3.153    eth_inst1/inst/transceiver_inst/rxdata_reg[7]
+    SLICE_X143Y285       FDRE                                         r  eth_inst1/inst/transceiver_inst/rxdata_double_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout0 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           0.581     0.581    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.030     0.611 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           0.816     1.427    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.053     1.480 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.637     2.117    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.030     2.147 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       0.878     3.025    eth_inst1/inst/transceiver_inst/userclk2
+    SLICE_X143Y285       FDRE                                         r  eth_inst1/inst/transceiver_inst/rxdata_double_reg[7]/C
+                         clock pessimism             -0.257     2.768    
+                         clock uncertainty            0.205     2.973    
+    SLICE_X143Y285       FDRE (Hold_fdre_C_D)         0.044     3.017    eth_inst1/inst/transceiver_inst/rxdata_double_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -3.017    
+                         arrival time                           3.153    
+  -------------------------------------------------------------------
+                         slack                                  0.136    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clkout0
+  To Clock:  clkout1
+
+Setup :            0  Failing Endpoints,  Worst Slack        5.793ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.132ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             5.793ns  (required time - arrival time)
+  Source:                 eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txdata_double_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txdata_int_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by clkout1  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Path Group:             clkout1
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clkout1 rise@16.000ns - clkout0 rise@8.000ns)
+  Data Path Delay:        1.689ns  (logic 0.223ns (13.203%)  route 1.466ns (86.797%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.294ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.178ns = ( 21.178 - 16.000 ) 
+    Source Clock Delay      (SCD):    5.715ns = ( 13.715 - 8.000 ) 
+    Clock Pessimism Removal (CPR):    0.243ns
+  Clock Uncertainty:      0.205ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.154ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout0 rise edge)    8.000     8.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     8.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           1.119     9.119    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.093     9.212 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           1.421    10.633    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.077    10.710 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.465    12.175    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.093    12.268 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       1.447    13.715    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/CLK
+    SLICE_X144Y263       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txdata_double_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X144Y263       FDRE (Prop_fdre_C_Q)         0.223    13.938 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txdata_double_reg[4]/Q
+                         net (fo=1, routed)           1.466    15.404    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txdata_double[4]
+    SLICE_X144Y267       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txdata_int_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1 rise edge)   16.000    16.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000    16.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           1.044    17.044    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.083    17.127 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           1.267    18.394    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                      0.073    18.467 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT1
+                         net (fo=1, routed)           1.355    19.822    eth_inst0/inst/core_clocking_i/clkout1
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.083    19.905 r  eth_inst0/inst/core_clocking_i/bufg_userclk/O
+                         net (fo=177, routed)         1.273    21.178    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtxe2_i
+    SLICE_X144Y267       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txdata_int_reg[4]/C
+                         clock pessimism              0.243    21.421    
+                         clock uncertainty           -0.205    21.216    
+    SLICE_X144Y267       FDRE (Setup_fdre_C_D)       -0.019    21.197    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txdata_int_reg[4]
+  -------------------------------------------------------------------
+                         required time                         21.197    
+                         arrival time                         -15.404    
+  -------------------------------------------------------------------
+                         slack                                  5.793    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.132ns  (arrival time - required time)
+  Source:                 eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txchardispval_double_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txchardispval_int_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by clkout1  {rise@0.000ns fall@8.000ns period=16.000ns})
+  Path Group:             clkout1
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1 rise@0.000ns - clkout0 rise@0.000ns)
+  Data Path Delay:        0.661ns  (logic 0.118ns (17.854%)  route 0.543ns (82.146%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.291ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.025ns
+    Source Clock Delay      (SCD):    2.477ns
+    Clock Pessimism Removal (CPR):    0.257ns
+  Clock Uncertainty:      0.205ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.154ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout0 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           0.541     0.541    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.026     0.567 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           0.606     1.173    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.050     1.223 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.574     1.797    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.026     1.823 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       0.654     2.477    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/CLK
+    SLICE_X142Y262       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txchardispval_double_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X142Y262       FDRE (Prop_fdre_C_Q)         0.118     2.595 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txchardispval_double_reg[1]/Q
+                         net (fo=1, routed)           0.543     3.138    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txchardispval_double[1]
+    SLICE_X145Y263       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txchardispval_int_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           0.581     0.581    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.030     0.611 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           0.816     1.427    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                      0.053     1.480 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.637     2.117    eth_inst0/inst/core_clocking_i/clkout1
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.030     2.147 r  eth_inst0/inst/core_clocking_i/bufg_userclk/O
+                         net (fo=177, routed)         0.878     3.025    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtxe2_i
+    SLICE_X145Y263       FDRE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txchardispval_int_reg[1]/C
+                         clock pessimism             -0.257     2.768    
+                         clock uncertainty            0.205     2.973    
+    SLICE_X145Y263       FDRE (Hold_fdre_C_D)         0.033     3.006    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/txchardispval_int_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -3.006    
+                         arrival time                           3.138    
+  -------------------------------------------------------------------
+                         slack                                  0.132    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  clk_out1_clk_wiz_0
+  To Clock:  clk_out1_clk_wiz_0
+
+Setup :            0  Failing Endpoints,  Worst Slack       17.776ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.426ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             17.776ns  (required time - arrival time)
+  Source:                 eth_inst0/inst/core_resets_i/pma_reset_pipe_reg[3]/C
+                            (rising edge-triggered cell FDPE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/init_wait_done_reg/CLR
+                            (recovery check against rising-edge clock clk_out1_clk_wiz_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk_out1_clk_wiz_0 rise@20.000ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        1.910ns  (logic 0.223ns (11.677%)  route 1.687ns (88.323%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.029ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.602ns = ( 18.398 - 20.000 ) 
+    Source Clock Delay      (SCD):    -2.144ns
+    Clock Pessimism Removal (CPR):    -0.572ns
+  Clock Uncertainty:      0.074ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.129ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    AD12                                              0.000     0.000 r  SYSCLK_P (IN)
+                         net (fo=0)                   0.000     0.000    clk_mgmt/inst/clk_in1_p
+    AD12                 IBUFDS (Prop_ibufds_I_O)     0.906     0.906 r  clk_mgmt/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           1.081     1.987    clk_mgmt/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.786    -5.799 r  clk_mgmt/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           2.130    -3.669    clk_mgmt/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.093    -3.576 r  clk_mgmt/inst/clkout1_buf/O
+                         net (fo=606, routed)         1.432    -2.144    eth_inst0/inst/core_resets_i/independent_clock_bufg
+    SLICE_X125Y271       FDPE                                         r  eth_inst0/inst/core_resets_i/pma_reset_pipe_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X125Y271       FDPE (Prop_fdpe_C_Q)         0.223    -1.921 f  eth_inst0/inst/core_resets_i/pma_reset_pipe_reg[3]/Q
+                         net (fo=85, routed)          1.687    -0.235    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/pma_reset
+    SLICE_X143Y292       FDCE                                         f  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/init_wait_done_reg/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                     20.000    20.000 r  
+    AD12                                              0.000    20.000 r  SYSCLK_P (IN)
+                         net (fo=0)                   0.000    20.000    clk_mgmt/inst/clk_in1_p
+    AD12                 IBUFDS (Prop_ibufds_I_O)     0.803    20.803 r  clk_mgmt/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.986    21.789    clk_mgmt/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.759    15.030 r  clk_mgmt/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           2.005    17.035    clk_mgmt/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.083    17.118 r  clk_mgmt/inst/clkout1_buf/O
+                         net (fo=606, routed)         1.280    18.398    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/independent_clock_bufg
+    SLICE_X143Y292       FDCE                                         r  eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/init_wait_done_reg/C
+                         clock pessimism             -0.572    17.827    
+                         clock uncertainty           -0.074    17.753    
+    SLICE_X143Y292       FDCE (Recov_fdce_C_CLR)     -0.212    17.541    eth_inst1/inst/transceiver_inst/gtwizard_inst/inst/gt0_rxresetfsm_i/init_wait_done_reg
+  -------------------------------------------------------------------
+                         required time                         17.541    
+                         arrival time                           0.235    
+  -------------------------------------------------------------------
+                         slack                                 17.776    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.426ns  (arrival time - required time)
+  Source:                 eth_inst0/inst/core_resets_i/pma_reset_pipe_reg[3]/C
+                            (rising edge-triggered cell FDPE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/init_wait_count_reg[0]/CLR
+                            (removal check against rising-edge clock clk_out1_clk_wiz_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_clk_wiz_0 rise@0.000ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        0.399ns  (logic 0.100ns (25.085%)  route 0.299ns (74.915%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.042ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.555ns
+    Source Clock Delay      (SCD):    -0.540ns
+    Clock Pessimism Removal (CPR):    -0.058ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    AD12                                              0.000     0.000 r  SYSCLK_P (IN)
+                         net (fo=0)                   0.000     0.000    clk_mgmt/inst/clk_in1_p
+    AD12                 IBUFDS (Prop_ibufds_I_O)     0.388     0.388 r  clk_mgmt/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.503     0.891    clk_mgmt/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.040    -2.149 r  clk_mgmt/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.940    -1.209    clk_mgmt/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026    -1.183 r  clk_mgmt/inst/clkout1_buf/O
+                         net (fo=606, routed)         0.643    -0.540    eth_inst0/inst/core_resets_i/independent_clock_bufg
+    SLICE_X125Y271       FDPE                                         r  eth_inst0/inst/core_resets_i/pma_reset_pipe_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X125Y271       FDPE (Prop_fdpe_C_Q)         0.100    -0.440 f  eth_inst0/inst/core_resets_i/pma_reset_pipe_reg[3]/Q
+                         net (fo=85, routed)          0.299    -0.141    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/out[0]
+    SLICE_X128Y258       FDCE                                         f  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/init_wait_count_reg[0]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    AD12                                              0.000     0.000 r  SYSCLK_P (IN)
+                         net (fo=0)                   0.000     0.000    clk_mgmt/inst/clk_in1_p
+    AD12                 IBUFDS (Prop_ibufds_I_O)     0.470     0.470 r  clk_mgmt/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.553     1.023    clk_mgmt/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.493    -2.470 r  clk_mgmt/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.007    -1.463    clk_mgmt/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.030    -1.433 r  clk_mgmt/inst/clkout1_buf/O
+                         net (fo=606, routed)         0.878    -0.555    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/independent_clock_bufg
+    SLICE_X128Y258       FDCE                                         r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/init_wait_count_reg[0]/C
+                         clock pessimism              0.058    -0.498    
+    SLICE_X128Y258       FDCE (Remov_fdce_C_CLR)     -0.069    -0.567    eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gt0_txresetfsm_i/init_wait_count_reg[0]
+  -------------------------------------------------------------------
+                         required time                          0.567    
+                         arrival time                          -0.141    
+  -------------------------------------------------------------------
+                         slack                                  0.426    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  clkout0
+  To Clock:  clkout0
+
+Setup :            0  Failing Endpoints,  Worst Slack        5.961ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.285ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             5.961ns  (required time - arrival time)
+  Source:                 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD1/ctl_reg_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_XSDB_BUS_CONTROLLER/FSM_onehot_current_state_reg[19]/CLR
+                            (recovery check against rising-edge clock clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clkout0 rise@8.000ns - clkout0 rise@0.000ns)
+  Data Path Delay:        1.714ns  (logic 0.223ns (13.013%)  route 1.491ns (86.987%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.243ns = ( 13.243 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.796ns
+    Clock Pessimism Removal (CPR):    0.516ns
+  Clock Uncertainty:      0.077ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.136ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout0 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           1.119     1.119    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.093     1.212 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           1.421     2.633    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.077     2.710 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.465     4.175    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.093     4.268 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       1.528     5.796    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD1/clk
+    SLICE_X89Y322        FDRE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD1/ctl_reg_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X89Y322        FDRE (Prop_fdre_C_Q)         0.223     6.019 f  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD1/ctl_reg_reg[0]/Q
+                         net (fo=176, routed)         1.491     7.510    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_XSDB_BUS_CONTROLLER/out[0]
+    SLICE_X85Y315        FDCE                                         f  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_XSDB_BUS_CONTROLLER/FSM_onehot_current_state_reg[19]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout0 rise edge)    8.000     8.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     8.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           1.044     9.044    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.083     9.127 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           1.267    10.394    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.073    10.467 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.355    11.822    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.083    11.905 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       1.338    13.243    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_XSDB_BUS_CONTROLLER/clk
+    SLICE_X85Y315        FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_XSDB_BUS_CONTROLLER/FSM_onehot_current_state_reg[19]/C
+                         clock pessimism              0.516    13.759    
+                         clock uncertainty           -0.077    13.682    
+    SLICE_X85Y315        FDCE (Recov_fdce_C_CLR)     -0.212    13.470    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_XSDB_BUS_CONTROLLER/FSM_onehot_current_state_reg[19]
+  -------------------------------------------------------------------
+                         required time                         13.470    
+                         arrival time                          -7.510    
+  -------------------------------------------------------------------
+                         slack                                  5.961    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.285ns  (arrival time - required time)
+  Source:                 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.wr_rst_reg_reg[1]/C
+                            (rising edge-triggered cell FDPE clocked by clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gic0.gc0.count_d1_reg[1]/CLR
+                            (removal check against rising-edge clock clkout0  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout0 rise@0.000ns - clkout0 rise@0.000ns)
+  Data Path Delay:        0.247ns  (logic 0.100ns (40.434%)  route 0.147ns (59.566%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.012ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.079ns
+    Source Clock Delay      (SCD):    2.513ns
+    Clock Pessimism Removal (CPR):    0.554ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout0 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           0.541     0.541    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.026     0.567 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           0.606     1.173    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.050     1.223 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.574     1.797    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.026     1.823 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       0.690     2.513    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/wr_clk
+    SLICE_X88Y312        FDPE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.wr_rst_reg_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X88Y312        FDPE (Prop_fdpe_C_Q)         0.100     2.613 f  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.wr_rst_reg_reg[1]/Q
+                         net (fo=12, routed)          0.147     2.760    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gic0.gc0.count_reg[0]_0[0]
+    SLICE_X90Y313        FDCE                                         f  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gic0.gc0.count_d1_reg[1]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout0 rise edge)    0.000     0.000 r  
+    GTXE2_CHANNEL_X0Y9   GTXE2_CHANNEL                0.000     0.000 r  eth_inst0/inst/pcs_pma_block_i/transceiver_inst/gtwizard_inst/inst/gtwizard_i/gt0_GTWIZARD_i/gtxe2_i/TXOUTCLK
+                         net (fo=1, routed)           0.581     0.581    eth_inst0/inst/core_clocking_i/txoutclk
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.030     0.611 r  eth_inst0/inst/core_clocking_i/bufg_txoutclk/O
+                         net (fo=1, routed)           0.816     1.427    eth_inst0/inst/core_clocking_i/txoutclk_bufg
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.053     1.480 r  eth_inst0/inst/core_clocking_i/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.637     2.117    eth_inst0/inst/core_clocking_i/clkout0
+    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.030     2.147 r  eth_inst0/inst/core_clocking_i/bufg_userclk2/O
+                         net (fo=10265, routed)       0.932     3.079    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/wr_clk
+    SLICE_X90Y313        FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gic0.gc0.count_d1_reg[1]/C
+                         clock pessimism             -0.554     2.525    
+    SLICE_X90Y313        FDCE (Remov_fdce_C_CLR)     -0.050     2.475    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gic0.gc0.count_d1_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -2.475    
+                         arrival time                           2.760    
+  -------------------------------------------------------------------
+                         slack                                  0.285    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+  To Clock:  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+
+Setup :            0  Failing Endpoints,  Worst Slack       30.385ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.247ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             30.385ns  (required time - arrival time)
+  Source:                 dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/portno_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  {rise@0.000ns fall@16.500ns period=33.000ns})
+  Destination:            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.U_ICON/U_CMD/iTARGET_reg[10]/CLR
+                            (recovery check against rising-edge clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  {rise@0.000ns fall@16.500ns period=33.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            33.000ns  (dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise@33.000ns - dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise@0.000ns)
+  Data Path Delay:        2.232ns  (logic 0.552ns (24.735%)  route 1.680ns (75.265%))
+  Logic Levels:           3  (LUT1=1 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.136ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.731ns = ( 36.731 - 33.000 ) 
+    Source Clock Delay      (SCD):    4.372ns
+    Clock Pessimism Removal (CPR):    0.505ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise edge)
+                                                      0.000     0.000 r  
+    BSCAN_X0Y0           BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+                         net (fo=1, routed)           2.752     2.752    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.093     2.845 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+                         net (fo=482, routed)         1.527     4.372    dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/s_bscan_tck
+    SLICE_X86Y321        FDRE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/portno_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y321        FDRE (Prop_fdre_C_Q)         0.236     4.608 f  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/portno_reg[5]/Q
+                         net (fo=1, routed)           0.372     4.980    dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/portno[5]
+    SLICE_X86Y321        LUT6 (Prop_lut6_I5_O)        0.124     5.104 f  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_drck[0]_INST_0_i_1/O
+                         net (fo=5, routed)           0.424     5.528    dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_drck[0]_INST_0_i_1_n_0
+    SLICE_X84Y320        LUT4 (Prop_lut4_I3_O)        0.055     5.583 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_sel[0]_INST_0/O
+                         net (fo=2, routed)           0.458     6.041    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.U_ICON/U_CMD/iTARGET_reg[6]_0
+    SLICE_X79Y320        LUT1 (Prop_lut1_I0_O)        0.137     6.178 f  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.U_ICON/U_CMD/iTARGET[15]_i_2/O
+                         net (fo=10, routed)          0.426     6.604    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.U_ICON/U_CMD/iSEL_n
+    SLICE_X79Y321        FDCE                                         f  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.U_ICON/U_CMD/iTARGET_reg[10]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise edge)
+                                                     33.000    33.000 r  
+    BSCAN_X0Y0           BSCANE2                      0.000    33.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+                         net (fo=1, routed)           2.330    35.330    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.083    35.413 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+                         net (fo=482, routed)         1.318    36.731    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.U_ICON/U_CMD/m_bscan_tck[0]
+    SLICE_X79Y321        FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.U_ICON/U_CMD/iTARGET_reg[10]/C
+                         clock pessimism              0.505    37.236    
+                         clock uncertainty           -0.035    37.201    
+    SLICE_X79Y321        FDCE (Recov_fdce_C_CLR)     -0.212    36.989    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.U_ICON/U_CMD/iTARGET_reg[10]
+  -------------------------------------------------------------------
+                         required time                         36.989    
+                         arrival time                          -6.604    
+  -------------------------------------------------------------------
+                         slack                                 30.385    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.247ns  (arrival time - required time)
+  Source:                 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.wr_rst_reg_reg[1]/C
+                            (rising edge-triggered cell FDPE clocked by dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  {rise@0.000ns fall@16.500ns period=33.000ns})
+  Destination:            dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gic0.gc0.count_d2_reg[0]/CLR
+                            (removal check against rising-edge clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  {rise@0.000ns fall@16.500ns period=33.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise@0.000ns - dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise@0.000ns)
+  Data Path Delay:        0.209ns  (logic 0.100ns (47.891%)  route 0.109ns (52.109%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.031ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.674ns
+    Source Clock Delay      (SCD):    2.171ns
+    Clock Pessimism Removal (CPR):    0.472ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise edge)
+                                                      0.000     0.000 r  
+    BSCAN_X0Y0           BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+                         net (fo=1, routed)           1.461     1.461    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026     1.487 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+                         net (fo=482, routed)         0.684     2.171    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/wr_clk
+    SLICE_X95Y322        FDPE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.wr_rst_reg_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X95Y322        FDPE (Prop_fdpe_C_Q)         0.100     2.271 f  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.wr_rst_reg_reg[1]/Q
+                         net (fo=12, routed)          0.109     2.380    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gic0.gc0.count_reg[0]_0[0]
+    SLICE_X96Y322        FDCE                                         f  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gic0.gc0.count_d2_reg[0]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK rise edge)
+                                                      0.000     0.000 r  
+    BSCAN_X0Y0           BSCANE2                      0.000     0.000 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK
+                         net (fo=1, routed)           1.716     1.716    dbg_hub/inst/BSCANID.u_xsdbm_id/tck_bs
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.030     1.746 r  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O
+                         net (fo=482, routed)         0.928     2.674    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/wr_clk
+    SLICE_X96Y322        FDCE                                         r  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gic0.gc0.count_d2_reg[0]/C
+                         clock pessimism             -0.472     2.202    
+    SLICE_X96Y322        FDCE (Remov_fdce_C_CLR)     -0.069     2.133    dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gic0.gc0.count_d2_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -2.133    
+                         arrival time                           2.380    
+  -------------------------------------------------------------------
+                         slack                                  0.247    
+
+
+
+
+

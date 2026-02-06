@@ -1,0 +1,32 @@
+Time of synthesis is: 2026:05:12:38:12
+=================================================
+--------------Synthesis report-------------------
+=================================================
+Synthesis strategy: Vivado Synthesis Defaults
+Synthesis run: synth_0
+Data from get_timing_paths command:
+#
+Worst timing path: {eth_inst0/inst/pcs_pma_block_i/sgmii_logic/clock_generation/clk_div1/reg3_reg/C --> eth_inst0/inst/pcs_pma_block_i/sgmii_logic/clock_generation/sgmii_clk_f_reg/D}
+Worst slack: 3.084
+#
+Statistics:
+Elapsed time: 00:00:34
+---------------------------------------------------
+--------------Implementation report-------------------
+Implementation strategy: Performance_HighUtilSLRs
+Implementation run: impl_1_synth_0
+Data from get_timing_paths command:
+#
+Worst timing path: {sys_rstn_reg/C --> an_restart_config_cnt_reg[4]/R}
+Worst slack: 0.200
+#
+Statistics:
+Elapsed time: 00:03:11
+Worst Negative Slack (WNS): 0.200118
+Total Negative Slack (TNS): 0.000000
+Worst Hold Slack (WHS): 0.051926
+Total Hold Slack (THS): 0.000000
+Total Pulse Width Violation (TPWS): 0.000000
+Failed Nets: 0
+Total Power: 0.942373
+---------------------------------------------------
